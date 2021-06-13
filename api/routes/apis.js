@@ -13,8 +13,6 @@ const BusinessController = require('../../controllers/business_controller')
  * Business Routes
  */
 Router.post('/register', BusinessController.create);
-Router.post('/login', (req, res) => {
-    LoginController.login(req, res, 'Business')
-});
+Router.post('/login', LoginController.login);
 
 module.exports = Router;

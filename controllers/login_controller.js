@@ -21,7 +21,7 @@ class LoginController {
         const validated = validator.validated;
 
         try {
-            let user = await this.findUser(validated, type);
+            let user = await findUser(validated);
             if (!user) {
                 let message = "Email not found!";
                 return MainHelper.response422(res, message, {username: [message]})
@@ -57,29 +57,29 @@ class LoginController {
             return MainHelper.response500(res);
         }
     }
+}
 
-    static async findUser(validated) {
-        let res = null;
+async function findUser(validated) {
+    let res = null;
 
-        // Check for admin
+    // Check for admin
 
-        res = await Admin.findOne({email: validated.email});
-        if (res) {
-            return res
-        }
+    res = await Admin.findOne({email: validated.email});
+    if (res) {
+        return res
+    }
 
-        // Check for Business
+    // Check for Business
 
-        res = await Business.findOne({email: validated.email});
-        if (res) {
-            return res
-        } else {
+    res = await Business.findOne({email: validated.email});
+    if (res) {
+        return res
+    } else {
 
-            //Check for individuals
+        //Check for individuals
 
-            res = await Individual.findOne({email: validated.email});
-            return res
-        }
+        res = await Individual.findOne({email: validated.email});
+        return res
     }
 }
 
