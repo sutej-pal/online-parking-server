@@ -15,10 +15,6 @@ const individualSchema = new mongoose.Schema(
         isActive: {
             type: Boolean,
             default: true
-        },
-        userType: {
-            type: String,
-            required: true
         }
     },
     {

@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-mongoose.connect('mongodb://127.0.0.1:27017/online_parking', {
+mongoose.connect('mongodb://127.0.0.1:27017/onlineParking', {
 	useNewUrlParser: true,
 	useUnifiedTopology: true
 }).then(() => {

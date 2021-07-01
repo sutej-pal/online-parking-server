@@ -1,0 +1,88 @@
+const MainHelper = require('../helpers/main_helper');
+const ParkingLot = require('../models/parking_lot');
+
+class ParkingLotController {
+
+    static async index(req, res) {
+        try {
+            let businessId = req.business.id
+            let parkingLots = await ParkingLot.find({business: businessId, isDeleted: false});
+            let result = parkingLots.map(parkingLot => {
+                return parkingLot.toObject()
+            })
+            return MainHelper.response200(
+                res,
+                "Parking lots List",
+                result
+            );
+        } catch (e) {
+            console.log(e);
+            return MainHelper.response500(res);
+        }
+    }
+
+    static async getById(req, res) {
+        try {
+            let parkingLotId = req.params.id
+            let parkingLot = await ParkingLot.findOne({_id: parkingLotId, isDeleted: false});
+            return MainHelper.response200(
+                res,
+                "Parking lot",
+                parkingLot.toObject()
+            );
+        } catch (e) {
+            console.log(e);
+            return MainHelper.response500(res);
+        }
+    }
+
+    static async register(req, res) {
+        try {
+            let object = {...req.body, ...{business: req.business.id}}
+            let parkingLot = await ParkingLot.create(object)
+            return MainHelper.response200(
+                res,
+                "Parking lot registration successful!",
+                parkingLot.toObject()
+            );
+        } catch (e) {
+            console.log(e);
+            return MainHelper.response500(res);
+        }
+    }
+
+    static async update(req, res) {
+        try {
+            let parkingLotId = req.params.id
+            let parkingLot = await ParkingLot.findByIdAndUpdate(parkingLotId, {...req.body}, {new: true})
+            return MainHelper.response200(
+                res,
+                "Parking lot Updated successfully!",
+                parkingLot.toObject()
+            );
+        } catch (e) {
+            console.log(e);
+            return MainHelper.response500(res);
+        }
+    }
+
+    static async delete(req, res) {
+        try {
+            let parkingLotId = req.params.id
+            let parkingLot = await ParkingLot.findByIdAndUpdate(parkingLotId, {
+                isActive: false,
+                isDeleted: true
+            }, {new: true})
+            return MainHelper.response200(
+                res,
+                "Parking lot deleted successfully!",
+                parkingLot.toObject()
+            );
+        } catch (e) {
+            console.log(e);
+            return MainHelper.response500(res);
+        }
+    }
+}
+
+module.exports = ParkingLotController

@@ -9,7 +9,7 @@ const MainHelper = require('../helpers/main_helper');
 
 class BusinessController {
 
-    static async create(req, res) {
+    static async update(req, res) {
         // const validator = new RegisterValidator(req);
         // if (validator.fails()) {
         //     return MainHelper.response422(
@@ -19,8 +19,8 @@ class BusinessController {
         //     );
         // }
 
-        // const validated = validator.validated;
         const validated = req.body;
+        delete validated.email
 
         // validate business images
 
@@ -33,38 +33,20 @@ class BusinessController {
         //         return MainHelper.validationResponse(res, err);
         //     }
         // }
-
-        Business.findOne({ email: validated.email })
-            .then((user) => {
-                if (user) {
-                    // user exists
-                    if (user.email === validated.email) {
-                        return MainHelper.response422(res, "Email already in use!", {
-                            email: ["Email already in use!"],
-                        });
-                    }
-                    // if (user.name === validated.name) {
-                    //     return MainHelper.response422(res, "Name already in use!", {name: ["Name already in use!"]});
-                    // }
-                } else {
-                    Business.create(validated)
-                        .then((business) => {
-                            return MainHelper.response200(
-                                res,
-                                "Registration Successful!",
-                                business.toObject()
-                            );
-                        })
-                        .catch((err) => {
-                            console.log(err);
-                            return MainHelper.response500(res);
-                        });
-                }
-            })
-            .catch((err) => {
-                console.log(err);
-                return MainHelper.response500(res);
-            });
+        try {
+            let business = await Business.findOneAndUpdate({email: req.business.email}, validated, {new: true});
+            if (business) {
+                return MainHelper.response200(res, "Business Updated Successfully!", business.toObject());
+            } else {
+                return MainHelper.response422(
+                    res,
+                    "Business Update Failed!"
+                );
+            }
+        } catch (e) {
+            console.log(e);
+            return MainHelper.response500(res);
+        }
     }
 }
 

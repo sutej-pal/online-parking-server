@@ -3,11 +3,23 @@ const mongoose = require('mongoose');
 
 const businessSchema = new mongoose.Schema(
     {
-        name: String,
+        name: {
+            type: String,
+            required: true
+        },
+        firstName: {
+            type: String,
+            required: true
+        },
         email: String,
         password: String,
-        dob: Date,
+        established: Date,
         image: String,
+        gallery: [
+            {
+                type: String
+            }
+        ],
         isDeleted: {
             type: Boolean,
             default: false
