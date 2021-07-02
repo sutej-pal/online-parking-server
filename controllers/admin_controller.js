@@ -58,6 +58,22 @@ class AdminController {
                 return MainHelper.response500(res);
             });
     }
+
+    static async register(req, res) {
+        try {
+            let admin = await Admin.create(req.body)
+            if (admin) {
+                return MainHelper.response200(
+                    res,
+                    "Registration Successful!",
+                    admin.toObject()
+                );
+            }
+        } catch (e) {
+            console.log(e);
+            return MainHelper.response500(res);
+        }
+    }
 }
 
 module.exports = AdminController;

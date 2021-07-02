@@ -6,7 +6,7 @@ class ParkingLotController {
     static async index(req, res) {
         try {
             let businessId = req.business.id
-            let parkingLots = await ParkingLot.find({business: businessId, isDeleted: false});
+            let parkingLots = await ParkingLot.find({business: businessId, isDeleted: false})
             let result = parkingLots.map(parkingLot => {
                 return parkingLot.toObject()
             })
@@ -24,7 +24,11 @@ class ParkingLotController {
     static async getById(req, res) {
         try {
             let parkingLotId = req.params.id
-            let parkingLot = await ParkingLot.findOne({_id: parkingLotId, isDeleted: false});
+            let parkingLot = await ParkingLot.findOne({_id: parkingLotId, isDeleted: false})
+                                             .populate({path: 'business', select: 'name'})
+                                             .populate({path: 'parkingSpots', populate: {path: 'vehicle'}})
+                                             .populate({path: 'price', populate: {path: 'vehicle'}})
+                                             .populate({path: 'reviews', populate: {path: 'user'}});
             return MainHelper.response200(
                 res,
                 "Parking lot",
@@ -69,15 +73,11 @@ class ParkingLotController {
     static async delete(req, res) {
         try {
             let parkingLotId = req.params.id
-            let parkingLot = await ParkingLot.findByIdAndUpdate(parkingLotId, {
+            await ParkingLot.findByIdAndUpdate(parkingLotId, {
                 isActive: false,
                 isDeleted: true
             }, {new: true})
-            return MainHelper.response200(
-                res,
-                "Parking lot deleted successfully!",
-                parkingLot.toObject()
-            );
+            return MainHelper.response200(res, "Parking lot deleted successfully!");
         } catch (e) {
             console.log(e);
             return MainHelper.response500(res);

@@ -1,5 +1,71 @@
 const mongoose = require('mongoose');
 
+const priceSchema = new mongoose.Schema(
+    {
+        vehicle: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Vehicle',
+        },
+        hourlyPrice: {
+            type: Number
+        }
+    },
+    {
+        timestamps: true,
+        toObject: {
+            transform: (obj, ret) => {
+                ret.id = ret._id;
+                delete ret._id;
+                delete ret.__v;
+                return ret;
+            }
+        }
+    }
+);
+
+const reviewSchema = new mongoose.Schema(
+    {
+        review: String,
+        user: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Individual'
+        },
+    },
+    {
+        timestamps: true,
+        toObject: {
+            transform: (obj, ret) => {
+                ret.id = ret._id;
+                delete ret._id;
+                delete ret.__v;
+                return ret;
+            }
+        }
+    }
+);
+
+const parkingSpotSchema = new mongoose.Schema(
+    {
+        vehicle: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Vehicle'
+        },
+        capacity: Number,
+        available: Number
+    },
+    {
+        timestamps: true,
+        toObject: {
+            transform: (obj, ret) => {
+                ret.id = ret._id;
+                delete ret._id;
+                delete ret.__v;
+                return ret;
+            }
+        }
+    }
+);
+
 const parkingLotSchema = new mongoose.Schema(
     {
         name: {
@@ -11,16 +77,7 @@ const parkingLotSchema = new mongoose.Schema(
             type: mongoose.Schema.Types.ObjectId,
             ref: 'Business'
         },
-        parkingSpots: [
-            {
-                vehicle: {
-                    type: mongoose.Schema.Types.ObjectId,
-                    ref: 'Vehicle'
-                },
-                capacity: Number,
-                available: Number
-            }
-        ],
+        parkingSpots: [parkingSpotSchema],
         established: Date,
         address: {
             lat: Number,
@@ -42,26 +99,8 @@ const parkingLotSchema = new mongoose.Schema(
             mobile: String
         },
         ratings: Number,
-        reviews: [
-            {
-                review: String,
-                name: {
-                    type: mongoose.Schema.Types.ObjectId,
-                    ref: 'Individual'
-                },
-            }
-        ],
-        price: [
-            {
-                vehicle: {
-                    type: mongoose.Schema.Types.ObjectId,
-                    ref: 'Vehicle',
-                },
-                hourlyPrice: {
-                    type: Number
-                }
-            }
-        ],
+        reviews: [ reviewSchema ],
+        price: [ priceSchema ],
         isDeleted: {
             type: Boolean,
             default: false

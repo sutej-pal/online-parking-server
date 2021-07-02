@@ -13,6 +13,11 @@ const RegisterController = require("../../controllers/register_controller");
 const ParkingLotController = require("../../controllers/parking_lot_controller");
 
 /**
+ * Admin Routes
+ */
+
+
+/**
  * Business Routes
  */
 Router.post('/register', RegisterController.register);
