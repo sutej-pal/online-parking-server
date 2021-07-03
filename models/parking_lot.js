@@ -79,9 +79,13 @@ const parkingLotSchema = new mongoose.Schema(
         },
         parkingSpots: [parkingSpotSchema],
         established: Date,
+        geometry: {
+            location: {
+                lat: Number,
+                lng: Number,
+            }
+        },
         address: {
-            lat: Number,
-            lng: Number,
             addressLineOne: {
                 type: String,
                 required: true
