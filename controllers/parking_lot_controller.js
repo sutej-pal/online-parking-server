@@ -1,5 +1,6 @@
 const MainHelper = require('../helpers/main_helper');
 const ParkingLot = require('../models/parking_lot');
+const mongoose = require("mongoose");
 
 class ParkingLotController {
 
@@ -43,6 +44,16 @@ class ParkingLotController {
     static async register(req, res) {
         try {
             let object = {...req.body, ...{business: req.business.id}}
+            object.address = {
+                addressLineOne: object.addressLineOne,
+                addressLineTwo: object.addressLineTwo
+            }
+            object.geometry = {
+                location: {
+                    lat: object.lat,
+                    lng: object.lng
+                }
+            }
             let parkingLot = await ParkingLot.create(object)
             return MainHelper.response200(
                 res,
@@ -57,8 +68,22 @@ class ParkingLotController {
 
     static async update(req, res) {
         try {
+
             let parkingLotId = req.params.id
-            let parkingLot = await ParkingLot.findByIdAndUpdate(parkingLotId, {...req.body}, {new: true})
+            parkingLotId = mongoose.Types.ObjectId(parkingLotId);
+            let object = {...req.body};
+            delete object.business;
+            object.address = {
+                addressLineOne: object.addressLineOne,
+                addressLineTwo: object.addressLineTwo
+            }
+            object.geometry = {
+                location: {
+                    lat: object.lat,
+                    lng: object.lng
+                }
+            }
+            let parkingLot = await ParkingLot.findByIdAndUpdate(parkingLotId, object, {new: true})
             return MainHelper.response200(
                 res,
                 "Parking lot Updated successfully!",
