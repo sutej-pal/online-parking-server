@@ -44,16 +44,6 @@ class ParkingLotController {
     static async register(req, res) {
         try {
             let object = {...req.body, ...{business: req.business.id}}
-            object.address = {
-                addressLineOne: object.addressLineOne,
-                addressLineTwo: object.addressLineTwo
-            }
-            object.geometry = {
-                location: {
-                    lat: object.lat,
-                    lng: object.lng
-                }
-            }
             let parkingLot = await ParkingLot.create(object)
             return MainHelper.response200(
                 res,
