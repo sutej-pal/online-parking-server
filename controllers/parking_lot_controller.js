@@ -58,21 +58,10 @@ class ParkingLotController {
 
     static async update(req, res) {
         try {
-
             let parkingLotId = req.params.id
             parkingLotId = mongoose.Types.ObjectId(parkingLotId);
             let object = {...req.body};
             delete object.business;
-            object.address = {
-                addressLineOne: object.addressLineOne,
-                addressLineTwo: object.addressLineTwo
-            }
-            object.geometry = {
-                location: {
-                    lat: object.lat,
-                    lng: object.lng
-                }
-            }
             let parkingLot = await ParkingLot.findByIdAndUpdate(parkingLotId, object, {new: true})
             return MainHelper.response200(
                 res,
