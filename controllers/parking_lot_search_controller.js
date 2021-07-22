@@ -12,13 +12,7 @@ class ParkingLotSearchController {
             });
             let result = [];
             if (parkingLots.length > 0) {
-            parkingLots.forEach(parkingLot => {
-                // distance in KM
-                let distance = calculateDistanceBetweenLatLong(req.body.lat, req.body.lng, parkingLot.geometry.location.lat, parkingLot.geometry.location.lng)
-                if (distance < 5) {
-                    result.push(parkingLot);
-                }
-            });
+                result = await searchParkingLotsByDistance(parkingLots, req.body.location);
                 return MainHelper.response200(
                     res,
                     "Parking lots List",
@@ -52,6 +46,18 @@ function calculateDistanceBetweenLatLong(lat1, lng1, lat2, lng2) {
     const c = Math.cos;
     const a = 0.5 - c((lat2 - lat1) * p) / 2 + c(lat1 * p) * c(lat2 * p) * (1 - c((lng2 - lng1) * p)) / 2;
     return 12742 * Math.asin(Math.sqrt(a)) // 2 * R; R = 6371 km
+}
+
+async function searchParkingLotsByDistance(parkingLots, location) {
+    let result = [];
+    await parkingLots.map(async parkingLot => {
+        // distance in KM
+        let distance = calculateDistanceBetweenLatLong(location.lat, location.lng, parkingLot.geometry.location.lat, parkingLot.geometry.location.lng)
+        if (distance < 5) {
+            result.push(parkingLot);
+        }
+    });
+    return result
 }
 
 module.exports = ParkingLotSearchController;

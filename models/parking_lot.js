@@ -1,28 +1,5 @@
 const mongoose = require('mongoose');
 
-// const priceSchema = new mongoose.Schema(
-//     {
-//         vehicle: {
-//             type: mongoose.Schema.Types.ObjectId,
-//             ref: 'Vehicle',
-//         },
-//         hourlyPrice: {
-//             type: Number
-//         }
-//     },
-//     {
-//         timestamps: true,
-//         toObject: {
-//             transform: (obj, ret) => {
-//                 ret.id = ret._id;
-//                 delete ret._id;
-//                 delete ret.__v;
-//                 return ret;
-//             }
-//         }
-//     }
-// );
-
 const reviewSchema = new mongoose.Schema(
     {
         review: String,
@@ -50,10 +27,15 @@ const parkingSpotSchema = new mongoose.Schema(
             type: mongoose.Schema.Types.ObjectId,
             ref: 'Vehicle'
         },
-        capacity: Number,
-        available: Number,
-        hourlyPrice: {
+        billingType: {
+            required: true,
+            ref: 'BillingType'
+        },
+        price: {
             type: Number
+        },
+        slots: {
+
         }
     },
     {

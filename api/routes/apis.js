@@ -43,7 +43,7 @@ Router.delete('/business/parking-lot/:id', BusinessAuthMiddleware, ParkingLotCon
 
 // Vehicle APIS
 
-Router.get('/business/vehicle', BusinessAuthMiddleware, VehicleController.index);
+Router.get('/business/vehicle', VehicleController.index);
 // Router.get('/business/vehicle/:id', BusinessAuthMiddleware, VehicleController.getById);
 Router.post('/business/vehicle', BusinessAuthMiddleware, VehicleController.create);
 Router.patch('/business/vehicle/:id', BusinessAuthMiddleware, VehicleController.update);
