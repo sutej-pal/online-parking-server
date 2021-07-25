@@ -63,16 +63,15 @@ async function searchParkingLotsByDistance(parkingLots, location) {
 }
 
 async function searchParkingLotsByVehicleType(parkingLots, vehicle) {
-
     let result = [];
     await parkingLots.map(async parkingLot => {
+        let flag = false;
         parkingLot.parkingSpots.forEach((parkingSpot) => {
-            bookingType.
-            parkingSpot.bookings.hasOwnProperty()
+            if (parkingSpot.vehicle.toString() === vehicle) {
+                flag = true
+            }
         })
-        // distance in KM
-        let distance = calculateDistanceBetweenLatLong(location.lat, location.lng, parkingLot.geometry.location.lat, parkingLot.geometry.location.lng)
-        if (distance < 5) {
+        if (flag) {
             result.push(parkingLot);
         }
     });
