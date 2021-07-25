@@ -13,6 +13,8 @@ class ParkingLotSearchController {
             let result = [];
             if (parkingLots.length > 0) {
                 result = await searchParkingLotsByDistance(parkingLots, req.body.location);
+                result = await searchParkingLotsByVehicleType(result, req.body.vehicle, req.body.entranceDateTime, req.body.leaveDateTime);
+
                 return MainHelper.response200(
                     res,
                     "Parking lots List",
@@ -51,6 +53,23 @@ function calculateDistanceBetweenLatLong(lat1, lng1, lat2, lng2) {
 async function searchParkingLotsByDistance(parkingLots, location) {
     let result = [];
     await parkingLots.map(async parkingLot => {
+        // distance in KM
+        let distance = calculateDistanceBetweenLatLong(location.lat, location.lng, parkingLot.geometry.location.lat, parkingLot.geometry.location.lng)
+        if (distance < 5) {
+            result.push(parkingLot);
+        }
+    });
+    return result
+}
+
+async function searchParkingLotsByVehicleType(parkingLots, vehicle) {
+
+    let result = [];
+    await parkingLots.map(async parkingLot => {
+        parkingLot.parkingSpots.forEach((parkingSpot) => {
+            bookingType.
+            parkingSpot.bookings.hasOwnProperty()
+        })
         // distance in KM
         let distance = calculateDistanceBetweenLatLong(location.lat, location.lng, parkingLot.geometry.location.lat, parkingLot.geometry.location.lng)
         if (distance < 5) {

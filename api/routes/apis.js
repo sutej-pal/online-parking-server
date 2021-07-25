@@ -13,6 +13,7 @@ const RegisterController = require("../../controllers/register_controller");
 const ParkingLotController = require("../../controllers/parking_lot_controller");
 const VehicleController = require("../../controllers/vehicle_controller");
 const ParkingLotSearchController = require("../../controllers/parking_lot_search_controller");
+const BookingController = require("../../controllers/booking_controller");
 
 /**
  * Admin Routes
@@ -28,6 +29,10 @@ Router.post('/login', LoginController.login);
 // Search Parking Lots APIs
 
 Router.post('/search', ParkingLotSearchController.search);
+
+// Book
+
+Router.post('/book', BookingController.create);
 
 
 Router.patch('/business/update', BusinessAuthMiddleware, BusinessController.update);
