@@ -1,28 +1,58 @@
 const moment = require('moment');
+const fs = require('fs');
+const { v4: uuidv4 } = require('uuid');
+const storage = require('../config/storage');
 
+let imageExtensions = ['png', 'jpeg', 'jpg'];
 
-function toTitleCase(str) {
-    return str.replace(
-        /\w\S*/g,
-        (txt) => {
-            return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
+module.exports = class Utils {
+
+    toTitleCase(str) {
+        return str.replace(
+            /\w\S*/g,
+            (txt) => {
+                return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
+            }
+        );
+    }
+
+    checkOverlap(timeSegments, bookingTime) {
+        let ret = false;
+        for (let i = 0; i < timeSegments.length; i++) {
+            ret = moment(bookingTime[0]).isSame(timeSegments[i][0]);
+            if (ret) {
+                break;
+            }
+            ret = moment(bookingTime[0]).isBetween(timeSegments[i][0], timeSegments[i][1]);
+            if (ret) {
+                break;
+            }
         }
-    );
-}
+        return ret;
+    }
 
-function checkOverlap(timeSegments, bookingTime) {
-    let ret = false;
-    for (let i = 0; i < timeSegments.length; i++) {
-        ret = moment(bookingTime[0]).isSame(timeSegments[i][0]);
-        if (ret) {
-            break;
+    static getFileObject(file, path) {
+        let arr = file.name.split('.');
+        let fileExtension = arr[arr.length - 1];
+        if (!imageExtensions.includes(fileExtension)) {
+            throw 'invalid file'
         }
-        ret = moment(bookingTime[0]).isBetween(timeSegments[i][0], timeSegments[i][1]);
-        if (ret) {
-            break;
+        let fileName = uuidv4() + '.' + fileExtension;
+        let filePath = storage.base + path + fileName;
+        return {
+            file: file.data,
+            fileExtension,
+            fileName,
+            filePath
         }
     }
-    return ret;
-}
 
-module.exports = {toTitleCase, checkOverlap};
+    static async writeFile(path, file) {
+        try {
+            fs.writeFileSync(path, file);
+            return 'ok'
+        } catch (e) {
+            throw e
+        }
+    }
+};

@@ -37,7 +37,7 @@ const parkingSpotSchema = new mongoose.Schema(
             type: Number,
             required: true
         },
-        bookings:[]
+        bookings: []
     },
     {
         timestamps: true,
@@ -66,11 +66,14 @@ const parkingLotSchema = new mongoose.Schema(
         parkingSpots: [parkingSpotSchema],
         established: Date,
         geometry: {
-            location: {
-                lat: Number,
-                lng: Number,
-            }
+            lat: Number,
+            lng: Number,
         },
+        gallery: [
+            {
+                type: String
+            }
+        ],
         address: {
             addressLineOne: {
                 type: String,
@@ -89,7 +92,7 @@ const parkingLotSchema = new mongoose.Schema(
             mobile: String
         },
         ratings: Number,
-        reviews: [ reviewSchema ],
+        reviews: [reviewSchema],
         // price: [ priceSchema ],
         isDeleted: {
             type: Boolean,

@@ -38,10 +38,7 @@ class BusinessController {
             if (business) {
                 return MainHelper.response200(res, "Business Updated Successfully!", business.toObject());
             } else {
-                return MainHelper.response422(
-                    res,
-                    "Business Update Failed!"
-                );
+                return MainHelper.response422(res, "Business Update Failed!");
             }
         } catch (e) {
             console.log(e);

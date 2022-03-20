@@ -36,6 +36,7 @@ Router.post('/book', BookingController.create);
 
 
 Router.patch('/business/update', BusinessAuthMiddleware, BusinessController.update);
+Router.patch('/business/update', BusinessAuthMiddleware, BusinessController.update);
 
 
 // Parking Lots APIS

@@ -11,12 +11,10 @@ const BookingSchema = new Schema(
         },
         parkingSpot: {
             type: mongoose.Schema.Types.ObjectId,
-            required: true,
         },
         vehicle: {
             type: mongoose.Schema.Types.ObjectId,
             ref: 'Vehicle',
-            required: true,
         },
         entranceDateTime: {
             type: Date,
