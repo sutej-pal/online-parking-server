@@ -13,7 +13,7 @@ class ParkingLotSearchController {
             let result = [];
             if (parkingLots.length > 0) {
                 result = await searchParkingLotsByDistance(parkingLots, req.body.location);
-                result = await searchParkingLotsByVehicleType(result, req.body.vehicle, req.body.entranceDateTime, req.body.leaveDateTime);
+                result = await searchParkingLotsByVehicleType(result, req.body.vehicle, req.body.arrivalDateTime, req.body.exitDateTime);
 
                 return MainHelper.response200(
                     res,

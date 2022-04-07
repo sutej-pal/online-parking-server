@@ -16,11 +16,11 @@ const BookingSchema = new Schema(
             type: mongoose.Schema.Types.ObjectId,
             ref: 'Vehicle',
         },
-        entranceDateTime: {
+        arrivalDateTime: {
             type: Date,
             required: true
         },
-        leaveDateTime: {
+        exitDateTime: {
             type: Date,
             required: true
         },

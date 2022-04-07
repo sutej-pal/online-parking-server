@@ -3,7 +3,13 @@ const mongoose = require('mongoose');
 const reviewSchema = new mongoose.Schema(
     {
         review: String,
-        user: {
+        ratings: Number,
+        images: [
+            {
+                type: String
+            }
+        ],
+        author: {
             type: mongoose.Schema.Types.ObjectId,
             ref: 'Individual'
         },
@@ -91,7 +97,7 @@ const parkingLotSchema = new mongoose.Schema(
         contact: {
             mobile: String
         },
-        ratings: Number,
+        ratings: Number, // This will be updated according to total review ratings
         reviews: [reviewSchema],
         // price: [ priceSchema ],
         isDeleted: {

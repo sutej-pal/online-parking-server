@@ -14,8 +14,8 @@ class BookingController {
             let obj = {
                 parkingLot: req.body.parkingLot,
                 parkingSpot: '',
-                entranceDateTime: req.body.entranceDateTime,
-                leaveDateTime: req.body.leaveDateTime,
+                arrivalDateTime: req.body.arrivalDateTime,
+                exitDateTime: req.body.exitDateTime,
                 vehicle: req.body.vehicle
             }
 
@@ -35,11 +35,11 @@ class BookingController {
 
                         if (parkingSpots[i].bookings.length > 0) {
                             let timeRanges = parkingSpots[i].bookings.map(booking => {
-                                return [booking.entranceDateTime, booking.leaveDateTime]
+                                return [booking.arrivalDateTime, booking.exitDateTime]
                             });
 
                             // must return true if time range overlaps
-                            if (Utils.checkOverlap(timeRanges, [req.body.entranceDateTime, req.body.leaveDateTime])) {
+                            if (Utils.checkOverlap(timeRanges, [req.body.arrivalDateTime, req.body.exitDateTime])) {
                                 break;
                             } else {
                                 isParkingAvailable = true
@@ -60,8 +60,8 @@ class BookingController {
             if (isParkingAvailable) {
                 let booking = await Booking.create(obj);
                 temp.parkingSpots[index].bookings.push({
-                    entranceDateTime: req.body.entranceDateTime,
-                    leaveDateTime: req.body.leaveDateTime,
+                    arrivalDateTime: req.body.arrivalDateTime,
+                    exitDateTime: req.body.exitDateTime,
                     booking: booking
                 });
                 temp.save().then(savedDoc => {
