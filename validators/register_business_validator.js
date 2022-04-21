@@ -7,10 +7,14 @@ module.exports = class RegisterBusinessValidator extends Validator {
      * Rules
      */
     rules = {
-        name: 'required|string',
+        businessName: 'required|string',
         firstName: 'required|string',
+        lastName: 'required|string',
         email: 'required|email',
         password: 'required|string',
-        userType: 'required|string',
+        mobile: 'string',
+        established: 'date',
+        newsLetter: 'boolean',
+        promotions: 'boolean'
     };
 }

@@ -2,15 +2,15 @@ const express = require('express');
 const Router = express.Router();
 
 /**
- * Application routes
+ * Business routes
  */
 
-Router.use('/', require('./routes/test'));
+Router.use('/api/business/', require('./routes/business_apis'));
 
 /**
  * Individual APIs
  */
-Router.use('/api', require('./routes/apis'));
+Router.use('/api/', require('./routes/individual_apis'));
 
 /**
  * Admin APIs

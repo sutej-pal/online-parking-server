@@ -1,6 +1,6 @@
 const moment = require('moment');
 const fs = require('fs');
-const { v4: uuidv4 } = require('uuid');
+const {v4: uuidv4} = require('uuid');
 const storage = require('../config/storage');
 
 let imageExtensions = ['png', 'jpeg', 'jpg'];
@@ -54,5 +54,21 @@ module.exports = class Utils {
         } catch (e) {
             throw e
         }
+    }
+
+    static readFileAsString(path) {
+        return new Promise((resolve, reject) => {
+            try {
+                const filename = require.resolve(path);
+                fs.readFile(filename, 'utf8', (err, string) => {
+                    if (err) {
+                        reject(err);
+                    }
+                    resolve(string)
+                });
+            } catch (e) {
+                reject(e);
+            }
+        })
     }
 };

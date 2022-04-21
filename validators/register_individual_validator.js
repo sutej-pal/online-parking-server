@@ -8,7 +8,9 @@ module.exports = class RegisterIndividualValidator extends Validator {
      */
     rules = {
         email: 'required|email',
+        firstName: 'required|string',
+        lastName: 'required|string',
+        mobile: 'required|string',
         password: 'required|string',
-        userType: 'required|string',
     };
 }

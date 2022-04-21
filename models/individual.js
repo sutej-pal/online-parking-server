@@ -3,7 +3,9 @@ const mongoose = require('mongoose');
 
 const individualSchema = new mongoose.Schema(
     {
-        name: String,
+        firstName: String,
+        lastName: String,
+        mobile: String,
         email: String,
         password: String,
         dob: Date,
@@ -14,7 +16,7 @@ const individualSchema = new mongoose.Schema(
         },
         isActive: {
             type: Boolean,
-            default: true
+            default: false
         }
     },
     {

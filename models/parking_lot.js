@@ -34,16 +34,11 @@ const parkingSpotSchema = new mongoose.Schema(
             ref: 'Vehicle',
             required: true
         },
-        billingType: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: 'BillingType',
-            required: true
-        },
         price: {
             type: Number,
             required: true
         },
-        bookings: []
+        count: Number
     },
     {
         timestamps: true,

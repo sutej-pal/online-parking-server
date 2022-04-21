@@ -9,8 +9,10 @@ const BookingSchema = new Schema(
             ref: 'ParkingLot',
             required: true,
         },
-        parkingSpot: {
+        individual: {
             type: mongoose.Schema.Types.ObjectId,
+            ref: 'Individual',
+            required: true,
         },
         vehicle: {
             type: mongoose.Schema.Types.ObjectId,

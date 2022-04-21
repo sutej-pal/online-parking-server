@@ -9,144 +9,111 @@ const RegisterBusinessValidator = require('../validators/register_business_valid
 
 class RegisterController {
 
-    static async register(req, res) {
-        let {email, userType} = req.body;
-        try {
-            let resp = await RegisterController.checkIfUserExists(email, userType);
-            if (resp !== 404) {
-                return MainHelper.response422(res, "Email already in use!", {
-                    email: ["Email already in use!"],
-                });
-            }
-        } catch (e) {
-            console.log(e);
-            return MainHelper.response500(res);
-        }
-        try {
-            if (userType) {
-                switch (userType) {
-                    case 'individual': {
-                        let user = await RegisterController.registerIndividual(req.body);
-                        return MainHelper.response200(
-                            res,
-                            "Registration Successful!",
-                            user.toObject()
-                        );
-                    }
-                    case 'business': {
-                        let user = await RegisterController.registerBusiness(req.body);
-                        return MainHelper.response200(
-                            res,
-                            "Registration Successful!",
-                            user.toObject()
-                        );
-                    }
-                }
-            }
-        } catch (e) {
-            console.log(e);
-            return MainHelper.response500(res);
-        }
+    // static async register(req, res) {
+    //     let {email, userType} = req.body;
+    //     try {
+    //         let resp = await RegisterController.checkIfUserExists(email, userType);
+    //         if (resp !== 404) {
+    //             return MainHelper.response422(res, "Email already in use!", {
+    //                 email: ["Email already in use!"],
+    //             });
+    //         }
+    //     } catch (e) {
+    //         console.log(e);
+    //         return MainHelper.response500(res);
+    //     }
+    //     try {
+    //         if (userType) {
+    //             switch (userType) {
+    //                 case 'individual': {
+    //                     let user = await RegisterController.registerIndividual(req.body);
+    //                     return MainHelper.response200(
+    //                         res,
+    //                         "Registration Successful!",
+    //                         user.toObject()
+    //                     );
+    //                 }
+    //                 case 'business': {
+    //                     let user = await RegisterController.registerBusiness(req.body);
+    //                     return MainHelper.response200(
+    //                         res,
+    //                         "Registration Successful!",
+    //                         user.toObject()
+    //                     );
+    //                 }
+    //             }
+    //         }
+    //     } catch (e) {
+    //         console.log(e);
+    //         return MainHelper.response500(res);
+    //     }
+    // }
 
-        // RegisterController.checkIfUserExists(email, userType);
-        // Business.findOne({email: validated.email})
-        //     .then((user) => {
-        //         if (user) {
-        //             // user exists
-        //             if (user.email === validated.email) {
-        //                 return MainHelper.response422(res, "Email already in use!", {
-        //                     email: ["Email already in use!"],
-        //                 });
-        //             }
-        //             // if (user.name === validated.name) {
-        //             //     return MainHelper.response422(res, "Name already in use!", {name: ["Name already in use!"]});
-        //             // }
-        //         } else {
-        //             Business.create(validated)
-        //                 .then((business) => {
-        //                     return MainHelper.response200(
-        //                         res,
-        //                         "Registration Successful!",
-        //                         business.toObject()
-        //                     );
-        //                 })
-        //                 .catch((err) => {
-        //                     console.log(err);
-        //                     return MainHelper.response500(res);
-        //                 });
-        //         }
-        //     })
-        //     .catch((err) => {
-        //         console.log(err);
-        //         return MainHelper.response500(res);
-        //     });
-    }
-
-    static async registerIndividual(data) {
-        const validator = new RegisterIndividualValidator({body: data});
-        if (validator.fails()) {
-            throw {
-                message: "Some validation error occurred!",
-                data: validator.errors().all()
-            }
-        }
-        const validated = validator.validated;
+    static async registerIndividual(req, res) {
         try {
-            let individual = await Individual.create(validated)
+            const validator = new RegisterIndividualValidator(req);
+            if (validator.fails()) {
+                return MainHelper.response422(
+                    res,
+                    "Some validation error occurred!",
+                    validator.errors().all()
+                );
+            }
+            const validated = validator.validated;
+            const individualExists = await Individual.findOne({
+                email: validator.validated.email
+            });
+            if (individualExists) {
+                return MainHelper.response403(
+                    res,
+                    "This mail is already registered with us."
+                );
+            }
+            const individual = await Individual.create(validated)
             if (individual) {
-                return individual
+                return MainHelper.response200(
+                    res,
+                    "Registration Successful!",
+                    individual.toObject()
+                );
             }
         } catch (e) {
-            throw e
+            console.log(e);
+            return MainHelper.response500(res);
         }
     }
 
-    static async registerBusiness(data) {
-        const validator = new RegisterBusinessValidator({body: data});
+    static async registerBusiness(req, res) {
+        const validator = new RegisterBusinessValidator(req);
         if (validator.fails()) {
-            throw {
-                message: "Some validation error occurred!",
-                data: validator.errors().all()
-            }
+            return MainHelper.response422(
+                res,
+                "Some validation error occurred!",
+                validator.errors().all()
+            );
         }
         const validated = validator.validated;
+        const businessExists = await Business.findOne({
+            email: validator.validated.email
+        });
+        if (businessExists) {
+            return MainHelper.response403(
+                res,
+                "This mail is already registered with us."
+            );
+        }
         try {
-            let business = await Business.create(validated)
+            let business = await Business.create(validated);
             if (business) {
-                return business
+                return MainHelper.response200(
+                    res,
+                    "Registration Successful!",
+                    business.toObject()
+                );
             }
         } catch (e) {
-            throw e
-        }
-    }
-
-    static async checkIfUserExists(email, userType) {
-        let res = null;
-        switch (userType) {
-            case 'individual' : {
-                res = await Individual.findOne({
-                    email: email,
-                    isDeleted: false,
-                    isActive: true,
-                });
-                if (res) {
-                    return res
-                } else {
-                    return 404
-                }
-            }
-            case 'business' : {
-                res = await Business.findOne({
-                    email: email,
-                    isDeleted: false,
-                    isActive: true,
-                });
-                if (res) {
-                    return res
-                } else {
-                    return 404
-                }
-            }
+            console.log(e);
+            return MainHelper.response500(res);
         }
     }
 }

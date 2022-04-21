@@ -18,6 +18,9 @@ app.set('port', port);
  */
 const server = http.createServer(app);
 
+// initiate socket.ios
+require('../engine/socket')(server);
+
 /**
  * Listen on provided port, on all network interfaces.
  */

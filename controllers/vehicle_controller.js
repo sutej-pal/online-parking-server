@@ -37,7 +37,7 @@ class VehicleController {
     static async update(req, res) {
         try {
             let vehicleId = req.params.id
-            let vehicle = await Vehicle.findByIdAndUpdate(vehicleId, {...req.body}, {new: true})
+            let vehicle = await Vehicle.findByIdAndUpdate(vehicleId, {...req.body}, {new: true});
             return MainHelper.response200(
                 res,
                 "Vehicle Updated Successfully",
