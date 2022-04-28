@@ -5,8 +5,11 @@ const individualSchema = new mongoose.Schema(
     {
         firstName: String,
         lastName: String,
-        mobile: String,
+        phone: String,
         email: String,
+        city: String,
+        state: String,
+        country: String,
         password: String,
         dob: Date,
         image: String,

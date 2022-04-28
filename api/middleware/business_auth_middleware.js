@@ -10,6 +10,14 @@ const response401 = {
     message: 'Unauthenticated',
 };
 
+const response400 = {
+    message: 'Your business account is not active. Please contact the Administrator.',
+};
+
+const notRegistered = {
+    message: 'Your business account is not active. Please contact the Administrator.',
+};
+
 
 function BusinessAuthMiddleware(req, res, next) {
     // check if auth Authorization header exists
@@ -26,15 +34,18 @@ function BusinessAuthMiddleware(req, res, next) {
                     return res.status(401).json(response401);
                 }
                 Business.findOne({
-                    email: data.email,
-                    isDeleted: false,
-                    isActive: true,
+                    email: data.email
                 }).then((business) => {
 
-                    // check if business is still active
                     if (!business) {
                         return res.status(401).json(response401);
                     }
+
+                    // check if business is still active
+                    if (business.isDeleted === true || business.isActive === false) {
+                        return res.status(400).json(response400);
+                    }
+
                     // delete all tokens if business inactive
                     if (business.isDeleted || !business.isActive) {
                         MainHelper.deleteUserToken(business);

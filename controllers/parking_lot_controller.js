@@ -29,10 +29,8 @@ class ParkingLotController {
         try {
             let parkingLotId = req.params.id
             let parkingLot = await ParkingLot.findOne({_id: parkingLotId, isDeleted: false})
-                .populate({path: 'business', select: 'name'})
+                .populate({path: 'business', select: 'businessName'})
                 .populate({path: 'parkingSpots', populate: {path: 'vehicle'}})
-                .populate({path: 'price', populate: {path: 'vehicle'}})
-                .populate({path: 'reviews', populate: {path: 'user'}});
             return MainHelper.response200(
                 res,
                 "Parking lot",

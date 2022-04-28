@@ -13,6 +13,8 @@ const BillingTypesController = require("../../controllers/billing_type_controlle
 Router.post('/login', AdminController.login);
 Router.post('/register', AdminController.register);
 
+Router.get('/csc', VehicleController.index);
+
 Router.get('/vehicle', VehicleController.index);
 Router.post('/vehicle', VehicleController.create);
 Router.patch('/vehicle/:id', VehicleController.update);

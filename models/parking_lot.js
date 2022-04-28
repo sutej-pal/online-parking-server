@@ -64,7 +64,15 @@ const parkingLotSchema = new mongoose.Schema(
             type: mongoose.Schema.Types.ObjectId,
             ref: 'Business'
         },
+        type: {
+            type: String,
+            required: true
+        },
         parkingSpots: [parkingSpotSchema],
+        minBookingDuration: {
+            type: Number,
+            required: true
+        },
         established: Date,
         geometry: {
             lat: Number,
@@ -94,7 +102,12 @@ const parkingLotSchema = new mongoose.Schema(
         },
         ratings: Number, // This will be updated according to total review ratings
         reviews: [reviewSchema],
-        // price: [ priceSchema ],
+        amenities: {
+          cctv: Boolean,
+          secured: Boolean,
+          twentyFourHourService: Boolean,
+          wheelChairEntrance: Boolean
+        },
         isDeleted: {
             type: Boolean,
             default: false

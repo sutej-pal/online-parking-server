@@ -12,20 +12,12 @@ class ParkingLotSearchController {
             });
             let result = [];
             if (parkingLots.length > 0) {
-                result = await searchParkingLotsByDistance(parkingLots, req.body.location);
-                result = await searchParkingLotsByVehicleType(result, req.body.vehicle, req.body.arrivalDateTime, req.body.exitDateTime);
+                result = await searchParkingLotsByVehicleType(parkingLots, req.body.vehicle);
+                // result = await searchParkingLotsByDistance(parkingLots, req.body.location);
 
-                return MainHelper.response200(
-                    res,
-                    "Parking lots List",
-                    result
-                );
+                return MainHelper.response200(res, "Parking lots List", result);
             } else {
-                return MainHelper.response200(
-                    res,
-                    "No Parking Lot found in this area",
-                    result
-                );
+                return MainHelper.response200(res, "No Parking Lot found in this area", parkingLots);
             }
         } catch (e) {
             console.log(e);
@@ -63,19 +55,16 @@ async function searchParkingLotsByDistance(parkingLots, location) {
 }
 
 async function searchParkingLotsByVehicleType(parkingLots, vehicle) {
-    let result = [];
-    await parkingLots.map(async parkingLot => {
-        let flag = false;
-        parkingLot.parkingSpots.forEach((parkingSpot) => {
-            if (parkingSpot.vehicle.toString() === vehicle) {
-                flag = true
-            }
-        })
-        if (flag) {
-            result.push(parkingLot);
+    return parkingLots.filter(parkingLot => {
+        const filtered = parkingLot.parkingSpots.filter(parkingSpot => parkingSpot.vehicle.toString() === vehicle );
+        if (filtered.length > 0) {
+            delete parkingLot.parkingSpots
+            parkingLot.parkingSpot = filtered[0]
+            return true
+        } else {
+            return false
         }
     });
-    return result
 }
 
 module.exports = ParkingLotSearchController;

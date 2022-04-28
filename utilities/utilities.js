@@ -2,6 +2,7 @@ const moment = require('moment');
 const fs = require('fs');
 const {v4: uuidv4} = require('uuid');
 const storage = require('../config/storage');
+const {Country, State, City} = require("country-state-city");
 
 let imageExtensions = ['png', 'jpeg', 'jpg'];
 
@@ -69,6 +70,17 @@ module.exports = class Utils {
             } catch (e) {
                 reject(e);
             }
+        })
+    }
+
+    static saveCountries() {
+        const list = Country.getAllCountries();
+        list.forEach(country => {
+            let states = State.getStatesOfCountry(country.isoCode);
+            states.forEach(state => {
+                let cities = City.getCitiesOfState(country.isoCode, state.isoCode)
+                cities.forEach((city) => console.log(city));
+            })
         })
     }
 };

@@ -18,15 +18,6 @@ const BookingController = require("../../controllers/booking_controller");
 Router.post('/register', RegisterController.registerBusiness);
 Router.post('/login', LoginController.login);
 
-// Search Parking Lots APIs
-
-Router.post('/search', ParkingLotSearchController.search);
-
-// Book
-
-Router.post('/book', BookingController.create);
-
-
 Router.patch('/update', BusinessAuthMiddleware, BusinessController.update);
 Router.patch('/update', BusinessAuthMiddleware, BusinessController.update);
 
@@ -43,8 +34,8 @@ Router.delete('/parking-lot/:id', BusinessAuthMiddleware, ParkingLotController.d
 
 Router.get('/vehicle', VehicleController.index);
 // Router.get('/vehicle/:id', BusinessAuthMiddleware, VehicleController.getById);
-Router.post('/vehicle', BusinessAuthMiddleware, VehicleController.create);
-Router.patch('/vehicle/:id', BusinessAuthMiddleware, VehicleController.update);
-Router.delete('/vehicle/:id', BusinessAuthMiddleware, VehicleController.delete);
+// Router.post('/vehicle', BusinessAuthMiddleware, VehicleController.create);
+// Router.patch('/vehicle/:id', BusinessAuthMiddleware, VehicleController.update);
+// Router.delete('/vehicle/:id', BusinessAuthMiddleware, VehicleController.delete);
 
 module.exports = Router;
