@@ -73,6 +73,16 @@ module.exports = class Utils {
         })
     }
 
+    static getAllCountries() {
+        return Country.getAllCountries();
+    }
+    static getStatesOfCountry(isoCode) {
+        return State.getStatesOfCountry(isoCode);
+    }
+    static getCitiesOfState(countryIsoCode, stateIsoCode) {
+        return City.getCitiesOfState(countryIsoCode, stateIsoCode);
+    }
+
     static saveCountries() {
         const list = Country.getAllCountries();
         list.forEach(country => {

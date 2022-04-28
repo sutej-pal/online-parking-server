@@ -5,11 +5,15 @@ const Schema = mongoose.Schema;
 const CitySchema = new Schema(
     {
         name: String,
-        code: String,
         stateCode: {
             required: true,
             type: mongoose.Schema.Types.ObjectId,
             ref: 'State'
+        },
+        CountryCode: {
+            required: true,
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Country'
         }
     },
     {

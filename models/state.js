@@ -6,7 +6,7 @@ const StateSchema = new Schema(
     {
         name: String,
         code: String,
-        CountryCode: {
+        country: {
             required: true,
             type: mongoose.Schema.Types.ObjectId,
             ref: 'Country'

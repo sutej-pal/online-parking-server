@@ -8,12 +8,13 @@ const AdminAuthMiddleware = require('../middleware/admin_auth_middleware');
 const AdminController = require('../../controllers/admin_controller');
 const VehicleController = require('../../controllers/vehicle_controller');
 const BillingTypesController = require("../../controllers/billing_type_controller");
+const CountryStateCityController = require("../../controllers/country_state_city_controller");
 
 
 Router.post('/login', AdminController.login);
 Router.post('/register', AdminController.register);
 
-Router.get('/csc', VehicleController.index);
+Router.get('/csc', CountryStateCityController.create);
 
 Router.get('/vehicle', VehicleController.index);
 Router.post('/vehicle', VehicleController.create);
