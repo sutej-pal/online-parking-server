@@ -38,6 +38,7 @@ class CountryStateCityController {
                 }
             });
         });
+        return MainHelper.response200(res, "Updated Successfully!");
     }
 
     static async update(req, res) {

@@ -10,7 +10,8 @@ module.exports = class RegisterIndividualValidator extends Validator {
         email: 'required|email',
         firstName: 'required|string',
         lastName: 'required|string',
-        mobile: 'required|string',
+        phone: 'required|string',
         password: 'required|string',
+        city: 'required|string'
     };
 }
