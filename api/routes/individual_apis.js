@@ -21,6 +21,7 @@ Router.post('/search', ParkingLotSearchController.search);
 // Book
 
 Router.post('/create-order', PaymentsController.create);
+Router.post('/verify-payment', PaymentsController.verifyPayment);
 Router.post('/book', BookingController.create);
 
 module.exports = Router
